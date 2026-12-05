@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>آموزش رانندگی مهران</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172b40;font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#102b46,#176b87);color:white;padding:25px 18px 30px;border-radius:0 0 25px 25px}
+header h1{font-size:23px;margin:10px 0}
+header p{font-size:13px;color:#d9eaf1}
+.container{padding:16px;max-width:650px;margin:auto}
+.welcome{font-size:17px;font-weight:bold}
+.card{background:white;border-radius:17px;padding:17px;margin:13px 0;box-shadow:0 3px 14px #18344b10}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:white;border-radius:15px;padding:17px 10px;text-align:center;box-shadow:0 3px 12px #18344b10;cursor:pointer}
+.tile span{font-size:28px;display:block;margin-bottom:8px}
+.tile b{font-size:14px}
+h2{font-size:18px}
+button{border:0;border-radius:11px;padding:13px;background:#12658a;color:white;font-size:14px;font-weight:bold;cursor:pointer}
+button:active{opacity:.8}
+.secondary{background:#e5f1f5;color:#14516c}
+.nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 3px;box-shadow:0 -3px 15px #0001}
+.nav button{background:white;color:#536477;padding:8px 5px;font-size:12px}
+.nav button.active{color:#08769b}
+.page{display:none;padding-bottom:80px}
+.page.active{display:block}
+.sign{font-size:38px;text-align:center}
+.question{font-size:16px;line-height:2}
+.answer{display:block;width:100%;margin:9px 0;text-align:right;background:#edf3f7;color:#233c50}
+.answer.correct{background:#d5f3df;color:#146b32}
+.answer.wrong{background:#ffe0e0;color:#a21c1c}
+.small{font-size:12px;color:#718096;line-height:2}
+.stat{font-size:24px;color:#08769b;font-weight:bold}
+footer{text-align:center;color:#8a98a8;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<div>🚘 سامانه هوشمند آموزش رانندگی</div>
+<h1>آموزش رانندگی مهران</h1>
+<p>همراه شما تا دریافت گواهینامه رانندگی</p>
+</header>
+
+<main class="container">
+<section id="home" class="page active">
+<div class="welcome">سلام، به آموزش رانندگی مهران خوش آمدید.</div>
+<div class="card">
+<h2>🎯 مسیر یادگیری شما</h2>
+<p class="small">با آموزش، تمرین و آزمون، برای رانندگی ایمن آماده شوید.</p>
+<div class="grid">
+<div><div class="stat" id="score">۰</div><div class="small">پاسخ صحیح</div></div>
+<div><div class="stat" id="tests">۰</div><div class="small">آزمون انجام‌شده</div></div>
+</div>
+</div>
+<div class="grid">
+<div class="tile" onclick="showPage('quiz')"><span>📝</span><b>آزمون آیین‌نامه</b></div>
+<div class="tile" onclick="showPage('signs')"><span>🚦</span><b>تابلوهای رانندگی</b></div>
+<div class="tile" onclick="showPage('learn')"><span>📚</span><b>آموزش رانندگی</b></div>
+<div class="tile" onclick="showPage('about')"><span>ℹ️</span><b>درباره ما</b></div>
+</div>
+<div class="card">
+<h2>💡 نکته امروز</h2>
+<p>رعایت فاصله ایمن با خودروی جلویی، یکی از اصول مهم رانندگی ایمن است.</p>
+</div>
+</section>
+
+<section id="quiz" class="page">
+<div class="card">
+<h2>📝 آزمون آزمایشی آیین‌نامه</h2>
+<p class="small">۱۰ سؤال تمرینی، هر سؤال یک امتیاز</p>
+<div id="quizArea"></div>
+<div id="result"></div>
+<button onclick="startQuiz()">شروع آزمون جدید</button>
+</div>
+</section>
+
+<section id="signs" class="page">
+<h2>🚦 آموزش تابلوهای راهنمایی</h2>
+<div class="card">
+<div class="sign">🛑</div>
+<h3>ایست</h3>
+<p>راننده باید پیش از خط ایست توقف کامل کند و پس از اطمینان از ایمنی حرکت کند.</p>
+</div>
+<div class="card">
+<div class="sign">⛔</div>
+<h3>ورود ممنوع</h3>
+<p>ورود وسایل نقلیه از این مسیر ممنوع است.</p>
+</div>
+<div class="card">
+<div class="sign">⚠️</div>
+<h3>خطر عمومی</h3>
+<p>راننده باید با احتیاط بیشتری حرکت کند و آماده واکنش مناسب باشد.</p>
+</div>
+<div class="card">
+<div class="sign">🚸</div>
+<h3>عبور عابر پیاده</h3>
+<p>احتمال عبور عابران پیاده وجود دارد. سرعت را کاهش دهید.</p>
+</div>
+<div class="card">
+<div class="sign">🚳</div>
+<h3>عبور دوچرخه ممنوع</h3>
+<p>عبور دوچرخه از این مسیر ممنوع است.</p>
+</div>
+<div class="card">
+<div class="sign">🅿️</div>
+<h3>محل پارک</h3>
+<p>محل مجاز پارک وسایل نقلیه را نشان می‌دهد.</p>
+</div>
+</section>
+
+<section id="learn" class="page">
+<h2>📚 آموزش رانندگی</h2>
+<div class="card">
+<h3>۱. تنظیم صندلی و آینه‌ها</h3>
+<p>پیش از حرکت، صندلی، آینه‌ها و وضعیت کمربند ایمنی را تنظیم کنید.</p>
+</div>
+<div class="card">
+<h3>۲. شروع حرکت</h3>
+<p>پس از بررسی اطراف، استفاده از راهنما و اطمینان از ایمنی، حرکت کنید.</p>
+</div>
+<div class="card">
+<h3>۳. رعایت حق تقدم</h3>
+<p>در تقاطع‌ها و مسیرهای مختلف، علائم و قوانین حق تقدم را رعایت کنید.</p>
+</div>
+<div class="card">
+<h3>۴. پارک خودرو</h3>
+<p>برای پارک، محیط اطراف را بررسی کنید و با رعایت فاصله ایمن اقدام کنید.</p>
+</div>
+<div class="card">
+<h3>۵. رانندگی ایمن</h3>
+<p>سرعت مجاز، فاصله طولی و توجه کامل به مسیر را همیشه رعایت کنید.</p>
+</div>
+</section>
+
+<section id="about" class="page">
+<div class="card">
+<h2>آموزش رانندگی مهران</h2>
+<p>سامانه آموزشی برای هنرجویان و مربیان رانندگی</p>
+<p>هدف ما ارتقای دانش آیین‌نامه و فرهنگ رانندگی ایمن است.</p>
+<p>📍 مهران</p>
+</div>
+<div class="card">
+<h3>امکانات برنامه</h3>
+<p>✓ آزمون آزمایشی</p>
+<p>✓ آموزش تابلوها</p>
+<p>✓ آموزش نکات رانندگی</p>
+<p>✓ ثبت آمار تمرین در گوشی</p>
+</div>
+</section>
+<footer>آموزش رانندگی مهران | نسخه اولیه</footer>
+</main>
+
+<nav class="nav">
+<button class="active" onclick="showPage('home',this)">🏠<br>خانه</button>
+<button onclick="showPage('quiz',this)">📝<br>آزمون</button>
+<button onclick="showPage('signs',this)">🚦<br>تابلوها</button>
+<button onclick="showPage('learn',this)">📚<br>آموزش</button>
+<button onclick="showPage('about',this)">ℹ️<br>درباره ما</button>
+</nav>
+
+<script>
+const questions=[
+{q:"تابلوی ایست چه مفهومی دارد؟",a:["توقف کامل","کاهش سرعت","پارک مجاز","سبقت آزاد"],c:0},
+{q:"هنگام نزدیک شدن به خط عابر پیاده چه باید کرد؟",a:["افزایش سرعت","توجه و آمادگی برای توقف","بوق ممتد","توقف روی خط"],c:1},
+{q:"کمربند ایمنی برای چیست؟",a:["افزایش سرعت","کاهش مصرف سوخت","حفاظت از سرنشینان","راحتی راننده"],c:2},
+{q:"چراغ قرمز راهنمایی به چه معناست؟",a:["حرکت","توقف","سرعت بیشتر","سبقت"],c:1},
+{q:"هنگام بارندگی چه کاری مناسب است؟",a:["کاهش فاصله","افزایش سرعت","افزایش فاصله طولی","ترمز ناگهانی"],c:2},
+{q:"تابلوی ورود ممنوع چه مفهومی دارد؟",a:["ورود آزاد","پارک ممنوع","ورود ممنوع","ایستگاه"],c:2},
+{q:"پیش از تغییر مسیر چه باید کرد؟",a:["استفاده از راهنما و بررسی اطراف","فقط بوق زدن","افزایش سرعت","ترمز ناگهانی"],c:0},
+{q:"در تقاطع بدون چراغ چه چیزی مهم است؟",a:["شتاب گرفتن","رعایت حق تقدم","بوق ممتد","توقف وسط تقاطع"],c:1},
+{q:"هنگام خستگی شدید چه باید کرد؟",a:["ادامه مسیر","افزایش سرعت","توقف در محل امن و استراحت","استفاده از تلفن"],c:2},
+{q:"فاصله طولی مناسب چه فایده‌ای دارد؟",a:["جلوگیری از تصادف","افزایش سرعت","کاهش دید","سبقت آسان"],c:0}
+];
+let current=0,correct=0,answered=false;
+function fa(n){return n.toLocaleString('fa-IR')}
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+else document.querySelectorAll('.nav button')[['home','quiz','signs','learn','about'].indexOf(id)].classList.add('active');
+if(id==='quiz'&&!document.getElementById('question'))startQuiz();
+}
+function startQuiz(){
+current=0;correct=0;answered=false;
+document.getElementById('result').innerHTML='';
+renderQuestion();
+}
+function renderQuestion(){
+if(current>=questions.length){
+let tests=Number(localStorage.getItem('tests')||0)+1;
+let score=Number(localStorage.getItem('score')||0)+correct;
+localStorage.setItem('tests',tests);
+localStorage.setItem('score',score);
+updateStats();
+document.getElementById('quizArea').innerHTML='';
+document.getElementById('result').innerHTML='<h3>آزمون تمام شد!</h3><p>پاسخ صحیح شما: '+fa(correct)+' از ۱۰</p><p>'+ (correct>=7?'آفرین! نتیجه خوبی گرفتی.':'برای یادگیری بیشتر دوباره تمرین کن.')+'</p>';
+return;
+}
+let q=questions[current];
+document.getElementById('quizArea').innerHTML=
+'<p class="small">سؤال '+fa(current+1)+' از ۱۰</p><div class="question">'+q.q+'</div>'+
+q.a.map((a,i)=>'<button class="answer" onclick="choose('+i+',this)">'+fa(i+1)+' . '+a+'</button>').join('');
+}
+function choose(i,el){
+if(answered)return;
+answered=true;
+let q=questions[current];
+document.querySelectorAll('.answer')[q.c].classList.add('correct');
+if(i===q.c)correct++;
+else el.classList.add('wrong');
+document.getElementById('quizArea').innerHTML+='<p class="small">'+(i===q.c?'پاسخ صحیح است.':'پاسخ صحیح: '+q.a[q.c])+'</p><button onclick="nextQuestion()">سؤال بعدی ←</button>';
+}
+function nextQuestion(){current++;answered=false;renderQuestion()}
+function updateStats(){
+document.getElementById('score').textContent=fa(localStorage.getItem('score')||0);
+document.getElementById('tests').textContent=fa(localStorage.getItem('tests')||0);
+}
+updateStats();
+</script>
+</body>
+</html>
