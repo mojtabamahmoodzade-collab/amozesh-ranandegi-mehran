@@ -1,0 +1,12 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="110" fill="#102b46"/>
+<circle cx="256" cy="256" r="190" fill="#176b87"/>
+<path d="M110 290 L145 195 Q155 170 185 170 H327 Q357 170 367 195 L402 290 V355 H110 Z" fill="#ffffff"/>
+<path d="M165 210 H347 L375 275 H137 Z" fill="#8bd3e6"/>
+<circle cx="170" cy="345" r="38" fill="#172b40"/>
+<circle cx="342" cy="345" r="38" fill="#172b40"/>
+<circle cx="170" cy="345" r="16" fill="#ffffff"/>
+<circle cx="342" cy="345" r="16" fill="#ffffff"/>
+<text x="256" y="445" text-anchor="middle" font-size="55" font-weight="bold" fill="#ffffff">مهران</text>
+</svg>
